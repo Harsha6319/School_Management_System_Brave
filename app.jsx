@@ -33,6 +33,11 @@ function App() {
         }
     };
 
+    const handleMarkAttendance = (id, status) => {
+        DBMS.markAttendance(id, status);
+        refreshData();
+    };
+
     const handleAddStudent = (e) => {
         e.preventDefault();
         const form = e.target;
@@ -197,8 +202,20 @@ function App() {
                                                 <td><strong>{s.name}</strong></td>
                                                 <td>{s.class_name} ({s.section})</td>
                                                 <td>
-                                                    <button className="btn btn-primary" style={{marginRight:'8px'}}>Present</button>
-                                                    <button className="btn btn-secondary">Absent</button>
+                                                    <button 
+                                                        className={`btn ${s.today_attendance === 'present' ? 'btn-primary' : 'btn-secondary'}`} 
+                                                        style={{marginRight:'8px', opacity: s.today_attendance === 'absent' ? 0.5 : 1}}
+                                                        onClick={() => handleMarkAttendance(s.id, 'present')}
+                                                    >
+                                                        Present
+                                                    </button>
+                                                    <button 
+                                                        className={`btn ${s.today_attendance === 'absent' ? 'btn-danger' : 'btn-secondary'}`}
+                                                        style={{opacity: s.today_attendance === 'present' ? 0.5 : 1}}
+                                                        onClick={() => handleMarkAttendance(s.id, 'absent')}
+                                                    >
+                                                        Absent
+                                                    </button>
                                                 </td>
                                             </tr>
                                         ))}

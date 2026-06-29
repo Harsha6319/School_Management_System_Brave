@@ -62,6 +62,16 @@ const DBMS = {
         DBMS.saveStudents(students);
     },
 
+    markAttendance: (id, status) => {
+        const students = DBMS.getStudents().map(s => {
+            if (s.id === id) {
+                s.today_attendance = status;
+            }
+            return s;
+        });
+        DBMS.saveStudents(students);
+    },
+
     payFee: (id, amount) => {
         const students = DBMS.getStudents().map(s => {
             if (s.id === id) {
